@@ -1,0 +1,19 @@
+/* iOS 27 (Liquid Glass): on top of cam.css. The lens (glass.js LiquidLens) draws the rim light
+   and the bending; widgets are regular glass, like iOS's Home Screen widgets in clear mode. */
+.gwidgets-tint {
+  background-gradient-direction: vertical;
+  background-gradient-start: rgba(255, 255, 255, 0.07);
+  background-gradient-end: rgba(255, 255, 255, 0.03);
+  box-shadow: none;
+}
+
+.gwidgets-widget {
+  -glass-frame-color: rgba(255, 255, 255, 0.07);
+  color: #ffffff;
+  font-family: Inter, sans-serif;
+}
+
+.gwidgets-editing,
+.gwidgets-dragging {
+  -glass-frame-color: rgba(10, 132, 255, 0.85);
+}
