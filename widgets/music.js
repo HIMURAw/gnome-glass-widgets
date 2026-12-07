@@ -59,7 +59,9 @@ export class MusicWidget extends Widget {
         if (changed) {
             cover.set_pivot_point(0.5, 0.5);
             cover.set({scale_x: 0.86, scale_y: 0.86, opacity: 0});
-            cover.ease({scale_x: 1, scale_y: 1, opacity: 255, duration: 420, mode: Clutter.AnimationMode.EASE_OUT_BACK});
+            // Opacity on its own curve: an overshooting one passes 255 and the byte wraps to ~0 (a blink).
+            cover.ease({opacity: 255, duration: 250, mode: Clutter.AnimationMode.EASE_OUT_QUAD});
+            cover.ease({scale_x: 1, scale_y: 1, duration: 420, mode: Clutter.AnimationMode.EASE_OUT_BACK});
             text.set({translation_y: 8, opacity: 0});
             text.ease({translation_y: 0, opacity: 255, duration: 360, delay: 90, mode: Clutter.AnimationMode.EASE_OUT_CUBIC});
         } else if (toggled && main) {

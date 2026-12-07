@@ -360,7 +360,9 @@ export default class GlassWidgetsExtension extends Extension {
             entry.slot.set_pivot_point(0.5, 0.5);
             entry.slot.set_scale(0.85, 0.85);
             entry.slot.opacity = 0;
-            entry.slot.ease({scale_x: 1, scale_y: 1, opacity: 255, duration: 260, mode: Clutter.AnimationMode.EASE_OUT_BACK});
+            // Opacity on its own curve: an overshooting one passes 255 and the byte wraps to ~0 (a blink).
+            entry.slot.ease({opacity: 255, duration: 160, mode: Clutter.AnimationMode.EASE_OUT_QUAD});
+            entry.slot.ease({scale_x: 1, scale_y: 1, duration: 260, mode: Clutter.AnimationMode.EASE_OUT_BACK});
         }
         this._save();
     }
