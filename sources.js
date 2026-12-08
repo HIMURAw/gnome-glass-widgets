@@ -119,7 +119,7 @@ class WeatherSource extends Source {
     constructor(settings) {
         super();
         this._settings = settings;
-        this._session = new Soup.Session({timeout: 15, user_agent: 'curl/8.0 (Glass Widgets)'});
+        this._session = new Soup.Session({timeout: 15, user_agent: 'Glass Widgets'});
         this._changedId = settings.connect('changed::weather-location', () => {
             this.value = undefined;
             this._fetch();

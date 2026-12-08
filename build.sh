@@ -30,10 +30,12 @@ pack)
         extra=()
         for f in "${sources[@]}"; do
             case "$f" in
-            metadata.json|stylesheet.css|extension.js|prefs.js|schemas/*) ;;
+            metadata.json|stylesheet.css|extension.js|prefs.js|schemas/*|widgets/*) ;;
             *) extra+=("--extra-source=$f") ;;
             esac
         done
+        # The folder as a whole: one file at a time would land at the top of the zip.
+        extra+=(--extra-source=widgets)
         gnome-extensions pack --force --podir=po \
             --schema=schemas/org.gnome.shell.extensions.glass-widgets.gschema.xml "${extra[@]}" .
     else

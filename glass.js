@@ -14,7 +14,7 @@ const BLUR_RADIUS = 20;
 // (ms). A live wallpaper changes every frame; re-blurring 12 widgets that often cost the shell ~13 %.
 // Each widget captures only its own area (plus PAD), and only after something on that screen was
 // redrawn: until 2026-12-05 every glass extension painted both whole screens on its own clock and
-// the desktop hitched several times a second (Umut: "arkaplanı kasıyor gibi").
+// the desktop hitched several times a second.
 const REFRESH = 250;
 const BUSY = 500;
 const FALLBACK = 1000;
@@ -32,7 +32,7 @@ export function setBlurEnabled(enabled) {
 
 // GJS turns whole numbers into int GValues, which float uniforms ignore.
 const asFloat = v => (Number.isInteger(v) ? v + 1e-4 : v);
-// Corners cut at 45 degrees, this many px (Umut: "ilk baştaki gibi altıgene benzeyen", 2026-10-13);
+// Corners cut at 45 degrees, this many px, so the glass reads almost as a hexagon;
 // the frame runs along the cut too.
 const CHAMFER = 7;
 // Round themes (cam, the Cam Panel look): true rounded corners at the caller's radius, a brighter
@@ -301,8 +301,8 @@ function themeFrame(actor) {
 // Every glass used to hold a live Clutter.Clone of what is behind it and a custom
 // effect suppressed the clone's repaints to save re-blurring. Clearing the dirty
 // flag made the compositor now and then paint the clone unmasked for one frame:
-// with a video wallpaper that showed as a purple flash around the island (Umut's
-// recording, 2026-10-13). Now one snapshot of the scene (a finished frame, the
+// with a video wallpaper that showed as a purple flash around the island (seen in
+// a screen recording, 2026-10-13). Now one snapshot of the scene (a finished frame, the
 // cursor left out) is taken for all glasses at most every REFRESH ms and each
 // backdrop just shows and blurs that texture: between snapshots nothing behind a
 // glass changes, and a finished frame cannot be caught mid-paint.
@@ -315,7 +315,7 @@ export const snapshotExclude = new Set();
 function takeSnapshot() {
     // Not before the session has drawn its first frame: painting the stage to a
     // texture during start-up left the whole desktop unpainted on some logins
-    // (Umut, 2026-10-14: "oturumu açtım, ekranda hiçbir şey görünmüyor").
+    // (a black screen after login, 2026-10-14).
     if (Main.layoutManager._startingUp)
         return;
     snapshot.at = GLib.get_monotonic_time() / 1000;
@@ -332,7 +332,7 @@ function takeSnapshot() {
             try {
                 // The paint-only override, not .opacity: setting opacity cancels a running
                 // opacity animation, so every snapshot cut the side islands' and the dock's
-                // fades short (Umut, 2026-10-26: "kapanırken yok oluyor").
+                // fades short (windows vanished instead of fading out, 2026-10-26).
                 if (actor && actor.opacity !== 0 && actor.get_opacity_override() !== 0) {
                     blanked.push([actor, actor.get_opacity_override()]);
                     actor.set_opacity_override(0);
@@ -381,7 +381,8 @@ function takeSnapshot() {
             const y = Math.max(m.y, Math.floor(gy - PAD));
             const width = Math.min(m.x + m.width, Math.ceil(gx + gw + PAD)) - x;
             const height = Math.min(m.y + m.height, Math.ceil(gy + gh + PAD)) - y;
-            if (width < 1 || height < 1)
+            // Written this way round so a glass not placed yet (NaN position) is skipped too.
+            if (!(width >= 1 && height >= 1))
                 continue;
             const rect = new Mtk.Rectangle({x, y, width, height});
             const scale = global.display.get_monitor_scale(m.index) || 1;
