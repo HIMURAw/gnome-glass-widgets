@@ -126,9 +126,9 @@ gsettings --schemadir $SCHEMAS reset org.gnome.shell.extensions.glass-widgets la
 
 ## Colour themes
 
-On its own the widgets are violet-accented and need nothing else. If you also use the **Mor** theme from [himura-desktop](https://github.com/HIMURAw/himura-desktop), its `tema-rengi` command recolours the widgets live: Glass Widgets watches `~/.config/tema/current.json` and swaps its stylesheet when the file changes, with no restart. The theme names it understands are `turkuaz`, `yesil`, `mavi`, `mor`, `cam`, `gri`, `fume` (smoked glass; the widgets arrive out of a blur) and `ios` (liquid glass: the rim refracts what is behind it, with a clear frost). If the file is missing or unreadable, you get the original violet.
+On its own the widgets are violet-accented and need nothing else. They also follow the colour theme in `~/.config/tema/current.json`, live: Glass Widgets watches `~/.config/tema/current.json` and swaps its stylesheet when the file changes, with no restart. The theme names it understands are `turkuaz`, `yesil`, `mavi`, `mor`, `cam`, `gri`, `fume` (smoked glass; the widgets arrive out of a blur) and `ios` (liquid glass: the rim refracts what is behind it, with a clear frost). If the file is missing or unreadable, you get the original violet.
 
-Without himura-desktop, write the file yourself:
+With [himura-desktop](https://github.com/HIMURAw/himura-desktop), `glass-theme ios` switches every part of the set at once. Without it, write the file yourself:
 
 ```bash
 mkdir -p ~/.config/tema && echo '{"name": "ios"}' > ~/.config/tema/current.json
