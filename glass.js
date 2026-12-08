@@ -145,8 +145,8 @@ class RoundedMask extends Clutter.ShaderEffect {
 // the edge, while the middle stays flat clear glass. One pass over the already blurred
 // backdrop (Apple does it in one filter too, glassBackground): only the rim band does
 // the refraction maths, the middle is a plain read; no extra textures, nothing per frame
-// unless the glass itself repaints. Research and sources: Brain, "Liquid Glass ve Yerel
-// Platform Camları" › "Apple bunu nasıl yapıyor" (2026-11-27).
+// unless the glass itself repaints. Based on Apple's own description of Liquid Glass
+// (WWDC25, "Meet Liquid Glass").
 const LENS_SHADER = `
 uniform sampler2D tex;
 uniform float width;
