@@ -2,7 +2,7 @@
 
 Desktop widgets for GNOME Shell in frosted glass, like the macOS desktop: clock, calendar, weather, music, notes, system, batteries and network, snapped to a grid on your wallpaper.
 
-<p align="center"><img src="screenshots/desktop.png" alt="Widgets on the desktop: notes, music, a month calendar, system, weather in three sizes and a watch face" width="900"></p>
+<p align="center"><img src="screenshots/desktop.png" alt="Widgets on the desktop in the iOS theme: weather, today, a watch face, a month calendar, notes, system and batteries" width="900"></p>
 
 Part of [himura-desktop](https://github.com/HIMURAw/himura-desktop), a set of GNOME extensions that share one look. Glass Widgets also works fine on its own.
 
